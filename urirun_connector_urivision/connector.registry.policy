@@ -1,0 +1,31 @@
+DOCUMENT URIVISION_CONNECTOR
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for urirun-connector-urivision contracts"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE CONNECTOR_CONTRACTS
+  KIND = "connector"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "contracts"
+  ROOTS = ["urirun_connector_urivision/contracts.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION CONNECTOR_CONTRACTS_V1
+  SCHEMA = "wellmanifest.registry/connectors/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "urirun_connector_urivision/generated/connector-contracts.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["id"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-CON-001 TYPE REQUIRED
+WHEN ENTRY.ID != ""
+DO INCLUDE TARGET = CONNECTOR_CONTRACTS_V1

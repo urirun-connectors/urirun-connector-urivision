@@ -1,0 +1,3 @@
+# wellmanifest.registry/toon@1 projection=CONNECTOR_CONTRACTS_V1 schema=wellmanifest.registry/connectors/v1
+entries[1]{id,uri,source_kind,effects}:
+  process/command/run,connector://process/command/run,connector,write

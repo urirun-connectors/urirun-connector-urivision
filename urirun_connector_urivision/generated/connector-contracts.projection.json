@@ -1,0 +1,26 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:38042d7c48162a526e957b15d5286ba1e2e61b8c0b920fd94487da7b4f13de0e",
+      "effects": [
+        "write"
+      ],
+      "id": "process/command/run",
+      "name": "process/command/run",
+      "source_id": "CONNECTOR_CONTRACTS",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_urivision/contracts.json",
+      "uri": "connector://process/command/run"
+    }
+  ],
+  "entry_count": 1,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "CONNECTOR_CONTRACTS_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_urivision/connector.registry.policy",
+  "spec_sha256": "sha256:1b360d24795e9e13dff098e7c677babb01102c733fa6fb53a109984760973f09",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
